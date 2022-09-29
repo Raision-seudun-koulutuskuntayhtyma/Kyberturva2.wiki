@@ -22,12 +22,18 @@ Täydellinen konfiguraatio löytyy [tästä](https://github.com/Raision-seudun-k
 ## SQL Server -palvelutilit
 Tietokantapalvelimien keskitettyä hallintaa varten luotiin seuraavat tunnukset:
 
-| Name |Type | Description |
+| Name | Type | Description |
 |---|---|---|
 DBAgent | User | Hallinta-agentti	
 DBAnalysis | User | SQL Server Analysis Service		
 DBIntegration | User| SQL Integration Services (SIS)	
 DBServer | User | SQL Server Database engine
 
+Kaikkien palvelutunnusten salasana on `Q2werty`.
+
 ## Palomuuri
 Tietokantapalvelimen paikalliseen palomuuriin on tehty sääntö `SQL Server`, joka sallii sisääntulevan liikenteen `TCP`-portiin `1433`.
+
+Name | Group | Profile | Enabled | Action | Override | Program | Local Address | Remote Address | Protocol | Local Port | Remote Port | Authorized Users | Authorized Computers | Authorized Local Principals | Local User Owner | Application Package | 
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+SQL Server |  | Domain | Yes | Allow | No | Any | Any | Any | TCP | 1433 | Any | Any | Any | Any | Any | Any | 
