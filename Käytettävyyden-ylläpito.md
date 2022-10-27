@@ -38,7 +38,7 @@ Tässä harjoituksessa luodaan yksinkertainen tietokanta ja siihen taulu, johon 
 
 2. Otetaan tietokannasta varmuuskopio joko graafisen käyttöliittymän avulla tai TSQL-komennolla:
 
-```sql
+```tsql
 BACKUP DATABASE Harjoitustietokanta
 TO DISK = 'C:\varmistukset\HarjoitustietokantaFull.bak' with FORMAT, INIT, COMPRESSION
 ```
@@ -48,7 +48,7 @@ Varmistuksille on oletuksena määritelty oma hakemisto SQL Serverin asennushake
 
 4. Tuhotaan tietokanta. Tuhoaminen saattaa vaatia olemassa olevien yhteyksien sulkemisen ja kannan irroittamisen palvelimesta (offline). Todellisuudessa esimerkiksi laiterikko poistaa tietokannan kaikissa tilanteissa, mutta demonstraatio saattaa vaatia tietokannan irrottamisen. Sen voi tehdä graafisesta käyttöliittymästä tai TSQL-komennolla:
 
-```sql
+```tsql
 -- Siirrytään hallintatietokantaan Master
 USE master;
 GO
@@ -58,7 +58,7 @@ ALTER DATABASE Harjoitustietokanta SET offline
 ```
 Kun tietokantatiedostot `Harjoitustietokanta.mdf` ja `Harjoitustietokanta.dat`on tuhottu, tietokanta otetaan taas käyttöön komennolla:
 
-```sql
+```tsql
 -- Siirrytään hallintatietokantaan Master
 USE master;
 GO
@@ -66,7 +66,7 @@ ALTER DATABASE Harjoitustietokanta SET ONLINE
 ```
 
 5. Varmistetaan häntäloki eli edellisen täysvarmistuksen jälkeen syntynyt transaktioloki:
-```sql
+```tsql
 -- Käynnistetään lokivarmistus, tarvitsee lisämäärääreen CONTINUE_AFTER_ERROR toimiakseen
 BACKUP LOG Harjoitustietokanta
 TO DISK = 'C:\varmistukset\HarjoitustietokantaTailLog.log'
@@ -76,7 +76,7 @@ GO
 
 6. Palautetaan edellinen täysvarmistus ja sen jälkeen häntäloki joko graafisessa käyttöliittymässä tai TSQL-skriptin avulla:
 
-```sql
+```tsql
 -- Suoritetaan komennot hallintatietokannasta käsin
 USE master
 
