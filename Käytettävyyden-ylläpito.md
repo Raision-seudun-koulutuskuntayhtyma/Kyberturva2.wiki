@@ -77,13 +77,17 @@ GO
 6. Palautetaan edellinen täysvarmistus ja sen jälkeen häntäloki joko graafisessa käyttöliittymässä tai TSQL-skriptin avulla:
 
 ```sql
+-- Suoritetaan komennot hallintatietokannasta käsin
 USE master
-RESTORE DATABASE SQLShackTailLogDB
+
+-- Palautetaan viimeinen täysvarmistus tietodostosta
+RESTORE DATABASE Harjoitustietokanta
 FROM DISK = 'C:\varmistukset\HarjoitustietokantaFull.bak'
 WITH NORECOVERY;
 GO
- 
-RESTORE LOG SQLShackTailLogDB
+
+-- Palautetaan häntäloki 
+RESTORE LOG Harjoitustietokanta
 FROM DISK = 'C:\varmistukset\HarjoitustietokantaTailLog.log';
 GO
 ```
